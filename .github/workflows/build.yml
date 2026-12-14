@@ -110,7 +110,7 @@ jobs:
                   super.onCreate(savedInstanceState);
                   Uri uri = Uri.parse(URL);
                   try {
-                      CustomTabsIntent tab = new CustomTabsIntent.Builder().setShowTitle(true).build();
+                      CustomTabsIntent tab = new CustomTabsIntent.Builder().setShowTitle(false).setUrlBarHidingEnabled(true).setDefaultColorSchemeParams(new androidx.browser.customtabs.CustomTabColorSchemeParams.Builder().setToolbarColor(0xFF141413).build()).build();
                       tab.launchUrl(this, uri);
                   } catch (Exception e) {
                       startActivity(new Intent(Intent.ACTION_VIEW, uri));
